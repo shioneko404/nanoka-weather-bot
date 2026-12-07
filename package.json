@@ -1,0 +1,16 @@
+{
+  "name": "nanoka-bot",
+  "version": "1.0.0",
+  "description": "黒部ナノカ — 過去查詢（管理員限定）與天氣預報機器人",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.15.3",
+    "dotenv": "^16.4.5",
+    "axios": "^1.7.7",
+    "node-cron": "^3.0.3"
+  }
+}

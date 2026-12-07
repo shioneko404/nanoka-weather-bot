@@ -1,0 +1,48 @@
+{
+  "weatherChannelId": "",
+  "cwaForecastDatasetId": "F-D0047-091",
+  "cwaTyphoonDatasetId": "W-C0034-001",
+  "regions": {
+    "北部": [
+      "基隆市",
+      "臺北市",
+      "新北市",
+      "桃園市",
+      "新竹市",
+      "新竹縣"
+    ],
+    "中部": [
+      "苗栗縣",
+      "臺中市",
+      "彰化縣",
+      "南投縣",
+      "雲林縣"
+    ],
+    "南部": [
+      "嘉義市",
+      "嘉義縣",
+      "臺南市",
+      "高雄市",
+      "屏東縣"
+    ],
+    "東部": [
+      "宜蘭縣",
+      "花蓮縣",
+      "臺東縣"
+    ],
+    "外離島": [
+      "澎湖縣",
+      "金門縣",
+      "連江縣"
+    ]
+  },
+  "forecastTimezone": "Asia/Taipei",
+  "todayForecastCronTime": "0 6 * * *",
+  "tomorrowForecastCronTime": "0 21 * * *",
+  "typhoonCheckCronTime": "45 5 * * *",
+  "forecastColor": 3447003,
+  "todayForecastTitle": "🌤️ 今日天氣預報",
+  "forecastTitle": "🌤️ 明日天氣預報",
+  "typhoonColor": 15158332,
+  "typhoonTitle": "⚠️【颱風警報】⚠️"
+}
