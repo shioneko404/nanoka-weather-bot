@@ -23,7 +23,7 @@
 
 照 [共通架設教學](https://github.com/shioneko404/witch-bots#共通架設教學nodejs-的機器人) 做，這隻要注意：
 
-- **特權 Intent**：要開「**Server Members Intent**」（記錄成員加入、改暱稱、身分組變動）。
+- **特權 Intent**：要開「**Server Members Intent**」（記錄成員加入、改暱稱、身分組變動）；要用聊天功能再加開 Message Content Intent。
 - **邀請權限數字**：`150528`（看頻道、發訊息、嵌入連結、提及所有人）
 - `.env` 除了 `DISCORD_TOKEN`、`CLIENT_ID`，還要填 **`CWA_API_KEY`**：
   到[中央氣象署開放資料平台](https://opendata.cwa.gov.tw/)免費註冊會員，登入後到「會員中心」→「授權碼認證」取得授權碼。
@@ -40,6 +40,17 @@
 ## 隱私
 
 成員的加入時間、暱稱和身分組變動紀錄存在 `data/history.json`，只有管理員能用 `/nanoka-lookup` 查。這是你伺服器成員的資料，請妥善保管，不要公開。
+
+## 聊天（選用）
+
+填了 Gemini API 金鑰，奈葉香就能在你指定的伺服器聊天：有人 @奈葉香 或回覆她的訊息時，她會參考頻道最近的對話（6 小時內、最多 15 則），用原作的個性回話。
+
+- 人設在 `chat/persona.md`；白名單外、今天額滿、忙不過來時的固定台詞在 `chat/lines.json`。想改口吻直接改這兩個檔。
+- 金鑰到 [Google AI Studio](https://aistudio.google.com/apikey) 申請，填在 `.env` 的 `GEMINI_CHAT_API_KEY`（其他選項看 `.env.example`）。預設模型 `gemini-3.5-flash-lite`，2026 年 12 月實測一則大約 0.001 美元。
+- 只在 `WITCH_CHAT_GUILDS` 列出的伺服器聊天，每個伺服器每天最多 `WITCH_CHAT_DAILY_CAP` 句（預設 100）。其他伺服器 @她只會回一句「這裡沒開放」，不會呼叫 AI、不會花錢。
+- 要到 Developer Portal → Bot 打開 **Message Content Intent**（沒填金鑰就不需要）。
+- 同時架好幾隻魔女、想讓她們共用每日上限和白名單，就填 `WITCH_CHAT_REDIS_URL`。白名單會改存在 Redis 的 `wc:guilds`，可以用 [典獄長](https://github.com/shioneko404/warden-guide-bot) 的 `/聊天開關` 管理。
+- 聊天內容會送到 Google Gemini。用免費方案的話，Google 可能拿這些內容改進產品，記得在你的隱私權政策寫清楚。
 
 ## 授權
 

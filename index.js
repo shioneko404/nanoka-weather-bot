@@ -1,6 +1,8 @@
 'use strict';
 
 require('dotenv').config();
+// 魔女聊天的共用設定（Gemini 金鑰等）放在另一個檔案，.env 的 WITCH_CHAT_ENV 指向它
+if (process.env.WITCH_CHAT_ENV) require('dotenv').config({ path: process.env.WITCH_CHAT_ENV });
 const cron = require('node-cron');
 const {
   Client,
@@ -25,12 +27,18 @@ const {
   getUserHistory,
 } = require('./lib/historyStore');
 
+const { createWitchChat } = require('./lib/witchChat');
+
+// 魔女聊天：有填 Gemini 金鑰才要求 GuildMessages＋MessageContent（被 @ 或回覆時讀對話）
+const chatOn = Boolean(process.env.GEMINI_CHAT_API_KEY);
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMembers, // 特權 intent，Developer Portal 要開並 Save
+    ...(chatOn ? [GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent] : []),
   ],
 });
+const chat = createWitchChat(client, { dir: __dirname });
 
 function applyPresence() {
   try {
@@ -437,6 +445,11 @@ client.on('interactionCreate', async (interaction) => {
     .setDescription(formatHistory(history));
 
   return interaction.reply({ embeds: [embed], ephemeral: true });
+});
+
+// --- 魔女聊天（只在開放的伺服器、被 @ 或被回覆時）------------------------------
+client.on('messageCreate', (message) => {
+  chat.handle(message);
 });
 
 client.once('clientReady', async () => {
